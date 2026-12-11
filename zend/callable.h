@@ -5,7 +5,7 @@
  *  API.
  *
  *  @author Emiel Bruijntjes <emiel.bruijntjes@copernica.com>
- *  @copyright 2013 - 2019 Copernica BV
+ *  @copyright 2013 - 2026 Copernica BV
  */
 
 /**
@@ -234,11 +234,11 @@ protected:
                 if (arg.classname()) {
 #if PHP_VERSION_ID < 80300
                     // up to to 8.3 the type-names were normally given as "const char *"
-                    info->type = (zend_type) ZEND_TYPE_INIT_CLASS(arg.encoded(), arg.allowNull(), _ZEND_ARG_INFO_FLAGS(arg.byReference(), 0, 0));
+                    info->type = (zend_type) ZEND_TYPE_INIT_CLASS(arg.classname(), arg.allowNull(), _ZEND_ARG_INFO_FLAGS(arg.byReference(), 0, 0));
 #else
                     // since 8.3 a zend_string* is required, or a compile time "literal string" -- we fake the system by calling "ZEND_TYPE_INIT_CLASS_CONST"
                     // to pretend that the name is not a zend_string* but a compile-time "const char *" (in reality it is a const char * stored in a std::string)
-                    info->type = (zend_type) ZEND_TYPE_INIT_CLASS_CONST(arg.encoded(), arg.allowNull(), _ZEND_ARG_INFO_FLAGS(arg.byReference(), 0, 0));
+                    info->type = (zend_type) ZEND_TYPE_INIT_CLASS_CONST(arg.classname(), arg.allowNull(), _ZEND_ARG_INFO_FLAGS(arg.byReference(), 0, 0));
 #endif
                     break;
                 }
